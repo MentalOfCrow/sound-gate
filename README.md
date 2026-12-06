@@ -57,3 +57,7 @@ python -m pytest
 ```
 
 The tests generate their WAV inputs on demand using Python.
+
+## Contribute
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests, and pull request guidelines.
