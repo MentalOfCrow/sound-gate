@@ -18,7 +18,7 @@ NumPy and SciPy are the runtime dependencies.
 sound-gate --json clean.wav mix.wav
 ```
 
-Use `sound-gate --help` to see all threshold flags and their defaults. For example, `--lufs-low -46` lowers the quietness cutoff to −46 LUFS. Omit `--json` for a one-line text summary per file.
+Use `sound-gate --help` to see all threshold flags and their defaults. For example, `--lufs-low -46` lowers the quietness cutoff to −46 LUFS. Omit `--json` for a one-line text summary per file. `sound-gate --version` prints the installed version.
 
 Exit codes are `0` when all files pass, `1` when a defect is detected, and `2` for an input or argument error. All inputs are processed in order even when one fails, and the highest applicable exit code wins.
 
