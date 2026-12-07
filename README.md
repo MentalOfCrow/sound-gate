@@ -10,6 +10,8 @@ Install with Python 3.10 or newer. Git must be on your `PATH`.
 python -m pip install "git+https://github.com/shyup2004-arch/sound-gate"
 ```
 
+To pin a release, add its tag: `"git+https://github.com/shyup2004-arch/sound-gate@v0.2.0"`. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 To install from a local clone instead, run `python -m pip install .` from its root.
 
 NumPy and SciPy are the runtime dependencies.

@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import wave
+from importlib.metadata import version
 
 import numpy as np
 import pytest
@@ -192,4 +193,4 @@ def test_invalid_arguments_are_exit_code_two(args):
 def test_version_flag():
     result = run_cli("--version")
     assert result.returncode == 0
-    assert result.stdout.strip() == "sound-gate 0.1.0"
+    assert result.stdout.strip() == f"sound-gate {version('sound-gate')}"

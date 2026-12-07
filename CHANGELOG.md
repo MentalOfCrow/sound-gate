@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.2.0 - 2026-12-08
+
+- Add a `--version` flag (#3, thanks @s1reyash).
+- Run the test suite in CI on Ubuntu and Windows with Python 3.10 and 3.13.
+- Add a contributing guide and document installing from the Git URL.
+
+## 0.1.0 - 2026-12-06
+
+- First release.
