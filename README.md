@@ -4,11 +4,13 @@ Sound Gate checks WAV files for common audio defects and returns an exit code fo
 
 ## Install
 
-Run the install command from this directory with Python 3.10 or newer.
+Install with Python 3.10 or newer. Git must be on your `PATH`.
 
 ```sh
-python -m pip install .
+python -m pip install "git+https://github.com/shyup2004-arch/sound-gate"
 ```
+
+To install from a local clone instead, run `python -m pip install .` from its root.
 
 NumPy and SciPy are the runtime dependencies.
 
