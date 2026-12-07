@@ -1,0 +1,38 @@
+name: Sound Gate
+description: Check WAV files for clipping, hiss, clicks, dropouts, loudness, and loop seams
+branding:
+  icon: volume-2
+  color: blue
+
+inputs:
+  files:
+    description: Space- or newline-separated WAV paths or glob patterns (`**` is supported)
+    required: true
+  args:
+    description: Extra command-line flags, such as `--json --lufs-low -46`
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Install Sound Gate
+      shell: bash
+      run: |
+        if [ "$RUNNER_OS" = Windows ]; then python=python; bin=Scripts; else python=python3; bin=bin; fi
+        "$python" -m venv "$RUNNER_TEMP/sound-gate"
+        "$RUNNER_TEMP/sound-gate/$bin/python" -m pip install --disable-pip-version-check --quiet "$GITHUB_ACTION_PATH"
+        echo "SOUND_GATE=$RUNNER_TEMP/sound-gate/$bin/sound-gate" >> "$GITHUB_ENV"
+    - name: Run Sound Gate
+      shell: bash
+      env:
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: |
+        shopt -s globstar nullglob
+        files=($INPUT_FILES)
+        if [ ${#files[@]} -eq 0 ]; then
+          echo "::error::No WAV files match: $INPUT_FILES"
+          exit 2
+        fi
+        "$SOUND_GATE" $INPUT_ARGS "${files[@]}"

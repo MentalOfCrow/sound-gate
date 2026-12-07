@@ -23,3 +23,40 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ".[test]"
       - run: python -m pytest -q
+
+  action:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write test WAV files
+        shell: bash
+        run: |
+          mkdir -p wav/sub
+          if [ "$RUNNER_OS" = Windows ]; then python=python; else python=python3; fi
+          "$python" - <<'PY'
+          import math, struct, wave
+          for path, click in (("wav/clean.wav", False), ("wav/sub/click.wav", True)):
+              samples = [0.08 * math.sin(2 * math.pi * 440 * i / 16000) for i in range(48000)]
+              if click:
+                  samples[16000] += 0.55
+              with wave.open(path, "wb") as output:
+                  output.setnchannels(1)
+                  output.setsampwidth(2)
+                  output.setframerate(16000)
+                  output.writeframes(b"".join(struct.pack("<h", round(s * 32767)) for s in samples))
+          PY
+      - uses: ./
+        with:
+          files: wav/clean.wav
+      - id: defect
+        uses: ./
+        continue-on-error: true
+        with:
+          files: wav/**/*.wav
+          args: --json
+      - if: steps.defect.outcome != 'failure'
+        run: exit 1

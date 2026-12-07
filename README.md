@@ -10,7 +10,7 @@ Install with Python 3.10 or newer. Git must be on your `PATH`.
 python -m pip install "git+https://github.com/shyup2004-arch/sound-gate"
 ```
 
-To pin a release, add its tag: `"git+https://github.com/shyup2004-arch/sound-gate@v0.2.0"`. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+To pin a release, add its tag: `"git+https://github.com/shyup2004-arch/sound-gate@v0.3.0"`. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 To install from a local clone instead, run `python -m pip install .` from its root.
 
@@ -25,6 +25,17 @@ sound-gate --json clean.wav mix.wav
 Use `sound-gate --help` to see all threshold flags and their defaults. For example, `--lufs-low -46` lowers the quietness cutoff to −46 LUFS. Omit `--json` for a one-line text summary per file. `sound-gate --version` prints the installed version.
 
 Exit codes are `0` when all files pass, `1` when a defect is detected, and `2` for an input or argument error. All inputs are processed in order even when one fails, and the highest applicable exit code wins.
+
+### GitHub Actions
+
+```yaml
+- uses: shyup2004-arch/sound-gate@v0.3.0
+  with:
+    files: assets/sfx/**/*.wav
+    args: --lufs-low -46
+```
+
+`files` takes space- or newline-separated paths and glob patterns. `args` passes extra flags. The step fails when a defect is found or no file matches. The action uses the runner's Python (3.10 or newer); GitHub-hosted runners already have one.
 
 ### JSON output
 

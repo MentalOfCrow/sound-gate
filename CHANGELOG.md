@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 - 2026-12-08
+
+- Add a GitHub Action: `uses: shyup2004-arch/sound-gate@v0.3.0`.
+
 ## 0.2.0 - 2026-12-08
 
 - Add a `--version` flag (#3, thanks @s1reyash).
